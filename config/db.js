@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const connectDB = async () => {
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/eventDB");
+    await mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/eventDB");
     console.log("✅ MongoDB Connected");
   } catch (err) {
     console.error("❌ MongoDB error:", err.message);
